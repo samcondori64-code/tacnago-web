@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TacnaGo 2026 · Guía turística de Tacna</title>
+<meta name="description" content="Guía turística de Tacna con 56 lugares, 6 rutas guiadas y un recorrido que armas tú. Gratis y funciona sin internet.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="img/icon-192.png">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+
+:root{
+  --crimson:#C2182B; --crimson-l:#E03A4E; --amber:#E6A028; --amber-l:#F5C05A;
+  --ink:#0B0B0D; --ink2:#131318; --ink3:#1C1C23; --line:#2A2A33;
+  --paper:#FAF7F4; --paper2:#FFFFFF; --papeline:#E9E2DA;
+  --tx:#13111A; --tx2:#565163; --tx3:#8C8699;
+  --wrap:1140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper); color:var(--tx);
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+
+/* ---------- barra superior ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.86);
+  backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:900;font-size:19px;letter-spacing:-.4px}
+.brand img{width:34px;height:34px;border-radius:10px}
+.brand span{background:rgba(230,160,40,.16);color:var(--amber-l);font-size:10.5px;
+  padding:3px 7px;border-radius:6px;font-weight:800;letter-spacing:.3px}
+.navlinks{display:flex;gap:26px;margin-left:auto;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.66)}
+.navlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:12px 22px;border-radius:12px;font-weight:800;font-size:14.5px;
+  border:1px solid transparent;cursor:pointer;transition:transform .15s,filter .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn-main{background:linear-gradient(135deg,var(--crimson-l),var(--crimson));color:#fff;
+  box-shadow:0 10px 26px rgba(194,24,43,.34)}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.2)}
+.btn-dark{background:var(--ink);color:#fff}
+.nav .btn{padding:10px 18px;font-size:13.5px}
+
+/* ---------- portada ---------- */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;
+  padding:84px 0 96px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(900px 540px at 18% 8%, rgba(194,24,43,.58), transparent 62%),
+             radial-gradient(760px 480px at 88% 86%, rgba(230,160,40,.3), transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:62px 62px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);
+          mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.tagline{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+  letter-spacing:.7px;text-transform:uppercase;color:var(--amber-l);
+  background:rgba(230,160,40,.12);border:1px solid rgba(230,160,40,.3);
+  padding:7px 14px;border-radius:99px;margin-bottom:22px}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:900;line-height:1.06;letter-spacing:-1.6px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{margin-top:20px;font-size:17px;color:rgba(255,255,255,.72);max-width:30em;line-height:1.65}
+.herocta{display:flex;gap:13px;margin-top:32px;flex-wrap:wrap}
+.herofoot{margin-top:26px;font-size:12.5px;color:rgba(255,255,255,.45);font-weight:600}
+
+/* ---------- celular ---------- */
+.phone{position:relative;width:286px;margin:0 auto;
+  border:9px solid #23232B;border-radius:40px;background:#000;
+  box-shadow:0 36px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08)}
+.phone img{border-radius:31px}
+.phone.tilt{transform:rotate(-2.5deg)}
+
+/* ---------- cifras ---------- */
+.stats{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:34px;padding-bottom:34px}
+.stat{text-align:center}
+.stat b{display:block;font-size:34px;font-weight:900;color:var(--amber);line-height:1.1;letter-spacing:-1px}
+.stat span{font-size:12px;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+
+/* ---------- secciones ---------- */
+section{padding:92px 0}
+.shead{max-width:40em;margin-bottom:46px}
+.kicker{font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
+  color:var(--crimson);margin-bottom:12px}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:900;letter-spacing:-1.1px;line-height:1.14}
+.shead p{margin-top:15px;font-size:16.5px;color:var(--tx2);line-height:1.68}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper2);border:1px solid var(--papeline);border-radius:18px;
+  padding:26px 24px;transition:transform .18s, box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(20,16,30,.09)}
+.cardic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  font-size:22px;margin-bottom:17px;background:rgba(194,24,43,.1)}
+.card h3{font-size:17.5px;font-weight:800;letter-spacing:-.3px}
+.card p{margin-top:9px;font-size:14px;color:var(--tx2);line-height:1.62}
+
+/* ---------- bloques alternos ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:62px;align-items:center}
+.split.flip .splittx{order:2}
+.steps{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+.step{display:flex;gap:15px;align-items:flex-start}
+.stepn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--crimson);color:#fff;font-weight:900;font-size:13.5px}
+.step b{display:block;font-size:15px;font-weight:800}
+.step span{font-size:14px;color:var(--tx2);line-height:1.6}
+
+.dark{background:var(--ink);color:#fff}
+.dark h2{color:#fff}
+.dark .shead p{color:rgba(255,255,255,.68)}
+.dark .kicker{color:var(--amber)}
+.dark .card{background:var(--ink2);border-color:var(--line)}
+.dark .card p{color:rgba(255,255,255,.64)}
+.dark .step span{color:rgba(255,255,255,.66)}
+
+/* ---------- rutas ---------- */
+.rutas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ruta{background:var(--paper2);border:1px solid var(--papeline);border-radius:18px;
+  padding:24px;border-top:4px solid var(--c);transition:transform .18s,box-shadow .18s}
+.ruta:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(20,16,30,.09)}
+.ruta .n{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--c)}
+.ruta h3{margin-top:8px;font-size:18px;font-weight:800;letter-spacing:-.3px}
+.ruta p{margin-top:10px;font-size:13.8px;color:var(--tx2);line-height:1.6}
+.ruta .paradas{margin-top:15px;display:inline-block;font-size:11.5px;font-weight:800;
+  background:color-mix(in srgb, var(--c) 10%, transparent); color:var(--c);
+  border:1px solid color-mix(in srgb, var(--c) 34%, transparent);
+  padding:4px 12px;border-radius:99px}
+
+/* ---------- equipo ---------- */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.member{background:var(--paper2);border:1px solid var(--papeline);border-radius:18px;
+  padding:26px 18px;text-align:center}
+.av{width:62px;height:62px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
+  color:#fff;font-weight:900;font-size:21px;letter-spacing:-.5px}
+.member b{font-size:15.5px;font-weight:800;display:block}
+.member span{font-size:12.5px;color:var(--tx3);font-weight:600}
+
+/* ---------- cierre ---------- */
+.cta{background:linear-gradient(135deg,#8E1020,var(--crimson) 46%,#B8651A);color:#fff;
+  text-align:center;padding:98px 0}
+.cta h2{color:#fff;max-width:17em;margin:0 auto}
+.cta p{margin:17px auto 32px;max-width:34em;font-size:16.5px;color:rgba(255,255,255,.84)}
+
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:46px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer b{color:#fff;font-weight:800}
+footer a{color:var(--amber-l);font-weight:700}
+
+/* ---------- aparición ---------- */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+.rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}}
+
+/* ---------- pantallas chicas ---------- */
+@media (max-width:980px){
+  .herogrid,.split{grid-template-columns:1fr;gap:46px}
+  .split.flip .splittx{order:0}
+  .cards,.rutas{grid-template-columns:repeat(2,1fr)}
+  .team{grid-template-columns:repeat(2,1fr)}
+  .navlinks{display:none}
+  section{padding:68px 0}
+  .hero{padding:58px 0 70px}
+}
+@media (max-width:620px){
+  .cards,.rutas{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);gap:26px}
+  .herocta .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon-192.png" alt="">TacnaGo <span>2026</span></a>
+    <div class="navlinks">
+      <a href="#que-hace">Qué hace</a>
+      <a href="#recorrido">Mi Recorrido</a>
+      <a href="#rutas">Rutas</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#equipo">Equipo</a>
+    </div>
+    <a class="btn btn-main" href="https://samcondori64-code.github.io/tacnago/" target="_blank" rel="noopener">Abrir la app</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <div class="tagline">Ciudad Heroica · Tacna, Perú</div>
+      <h1>Toda Tacna en tu celular, <em>aunque te quedes sin señal</em></h1>
+      <p class="lead">56 lugares, 6 rutas guiadas y un recorrido que armas tú: eliges tus paradas,
+        marcas cada una al llegar y la app te muestra el siguiente destino. Gratis, sin publicidad
+        y sin necesidad de descargarla de una tienda.</p>
+      <div class="herocta">
+        <a class="btn btn-main" href="https://samcondori64-code.github.io/tacnago/" target="_blank" rel="noopener">Abrir TacnaGo</a>
+        <a class="btn btn-ghost" href="#instalar">Cómo instalarla</a>
+      </div>
+      <p class="herofoot">Funciona en Android y iPhone · No ocupa espacio como una app normal</p>
+    </div>
+    <div class="phone tilt rev"><img src="img/inicio.jpg" alt="Pantalla de inicio de TacnaGo con el clima de Tacna" width="430" height="930"></div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>56</b><span>Lugares</span></div>
+    <div class="stat"><b>6</b><span>Rutas guiadas</span></div>
+    <div class="stat"><b>8</b><span>Categorías</span></div>
+    <div class="stat"><b>2</b><span>Idiomas</span></div>
+  </div>
+</div>
+
+<section id="que-hace">
+  <div class="wrap">
+    <div class="shead rev">
+      <div class="kicker">Qué puedes hacer</div>
+      <h2>Una guía que responde, acompaña y no te deja a medio camino</h2>
+      <p>TacnaGo no es una lista de lugares. Es la guía que llevas encima mientras caminas la ciudad,
+        y sigue funcionando cuando el celular se queda sin datos.</p>
+    </div>
+    <div class="cards">
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(194,24,43,.1)">🧭</div>
+        <h3>Mi Recorrido</h3>
+        <p>Eliges los lugares que quieres visitar, la app los ordena por cercanía y te va guiando.
+          Marcas cada parada al llegar y te muestra la siguiente.</p>
+      </div>
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(230,160,40,.14)">💬</div>
+        <h3>Jira, la michi</h3>
+        <p>Pregúntale en español o en inglés: dónde comer barato, qué combi tomar, qué abre hoy.
+          Responde con los lugares listos para abrir.</p>
+      </div>
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(29,111,208,.12)">🗺️</div>
+        <h3>Mapa sin internet</h3>
+        <p>El mapa se guarda en tu celular la primera vez que lo abres. Después funciona igual
+          aunque no tengas señal ni datos.</p>
+      </div>
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(14,143,107,.12)">🎟️</div>
+        <h3>Pasaporte de sellos</h3>
+        <p>Cada lugar que visitas te da un sello y puntos. Los puntos se canjean por cupones
+          en negocios de la ciudad.</p>
+      </div>
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(139,63,208,.12)">💱</div>
+        <h3>Convertidor de 9 monedas</h3>
+        <p>Soles, pesos chilenos, bolivianos, dólares, pesos mexicanos y más. Con las tasas del día,
+          y las últimas guardadas cuando no hay conexión.</p>
+      </div>
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(230,160,40,.14)">☀️</div>
+        <h3>Clima de Tacna</h3>
+        <p>La temperatura del día y un consejo de Jira: si llevar gorro y bloqueador,
+          una chompa o una casaca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recorrido" style="background:var(--paper2);border-top:1px solid var(--papeline);border-bottom:1px solid var(--papeline)">
+  <div class="wrap split">
+    <div class="splittx rev">
+      <div class="kicker">Lo que la hace distinta</div>
+      <h2>El turista arma su propia ruta</h2>
+      <p style="margin-top:15px;font-size:16.5px;color:var(--tx2);line-height:1.68">
+        Las guías de turismo te dan rutas fijas. Aquí el visitante decide a dónde quiere ir,
+        y la app se encarga del resto.</p>
+      <div class="steps">
+        <div class="step"><div class="stepn">1</div><div>
+          <b>Elige tus lugares</b><span>Agrega al plan los sitios que te interesan mientras exploras.</span></div></div>
+        <div class="step"><div class="stepn">2</div><div>
+          <b>La app ordena la ruta</b><span>Calcula el orden más corto desde donde estás y te dice cuántos kilómetros son y cuánto gastarías.</span></div></div>
+        <div class="step"><div class="stepn">3</div><div>
+          <b>Marca cada parada al llegar</b><span>Un botón confirma que ya visitaste el lugar y te muestra el siguiente destino.</span></div></div>
+        <div class="step"><div class="stepn">4</div><div>
+          <b>Comparte tu recorrido</b><span>Puedes pasarle tu ruta armada a quien venga contigo.</span></div></div>
+      </div>
+    </div>
+    <div class="phone rev"><img src="img/recorrido.jpg" alt="Pantalla Mi Recorrido de TacnaGo" width="430" height="930"></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap split flip">
+    <div class="splittx rev">
+      <div class="kicker">Pregúntale a Jira</div>
+      <h2>Una michi que conoce Tacna</h2>
+      <p style="margin-top:15px;font-size:16.5px;color:rgba(255,255,255,.68);line-height:1.68">
+        Jira responde con la información de la propia app, no con internet. Por eso contesta
+        igual de rápido con señal o sin ella, y nunca inventa un lugar que no existe.</p>
+      <div class="steps">
+        <div class="step"><div class="stepn" style="background:var(--amber);color:#1a1205">?</div><div>
+          <b>«¿Dónde como barato?»</b><span>Te muestra los sitios con platos económicos y sus precios.</span></div></div>
+        <div class="step"><div class="stepn" style="background:var(--amber);color:#1a1205">?</div><div>
+          <b>«¿Qué combi va a la Catedral?»</b><span>Te da las líneas que pasan por ahí.</span></div></div>
+        <div class="step"><div class="stepn" style="background:var(--amber);color:#1a1205">?</div><div>
+          <b>«¿Qué hay gratis?»</b><span>Lista los lugares sin costo de entrada.</span></div></div>
+      </div>
+    </div>
+    <div class="phone rev"><img src="img/jira.jpg" alt="Jira respondiendo dentro de TacnaGo" width="430" height="930"></div>
+  </div>
+</section>
+
+<section id="rutas">
+  <div class="wrap">
+    <div class="shead rev">
+      <div class="kicker">Rutas guiadas</div>
+      <h2>Seis recorridos ya armados</h2>
+      <p>Si no sabes por dónde empezar, estas rutas te llevan de la mano. Cada una tiene sus paradas
+        en orden, con horarios, precios y cómo llegar.</p>
+    </div>
+    <div class="rutas">
+      <div class="ruta rev" style="--c:#C2182B"><div class="n">Ruta 1</div>
+        <h3>Cultural e Histórica</h3>
+        <p>El corazón heroico de la ciudad a pie: el Paseo Cívico, la Catedral, la casa del prócer Zela y los museos.</p>
+        <div class="paradas">6 paradas</div></div>
+      <div class="ruta rev" style="--c:#C47F17"><div class="n">Ruta 2</div>
+        <h3>Gastronómica Tacneña</h3>
+        <p>Desayuno tacneño, picante a la tacneña, parrilla campestre y café de especialidad.</p>
+        <div class="paradas">5 paradas</div></div>
+      <div class="ruta rev" style="--c:#1D6FD0"><div class="n">Ruta 3</div>
+        <h3>Compras Fronterizas</h3>
+        <p>La experiencia que trae al turista chileno y boliviano: mercadillos, galerías y tecnología.</p>
+        <div class="paradas">5 paradas</div></div>
+      <div class="ruta rev" style="--c:#8B3FD0"><div class="n">Ruta 4</div>
+        <h3>Ferias y Cachinas</h3>
+        <p>Para cazadores de ofertas: segunda mano, textiles andinos y productos del campo.</p>
+        <div class="paradas">4 paradas</div></div>
+      <div class="ruta rev" style="--c:#0E8F6B"><div class="n">Ruta 5</div>
+        <h3>Aventura y Valle Viejo</h3>
+        <p>Fuera de la ciudad: petroglifos, puentes colgantes, aguas termales y almuerzo campestre.</p>
+        <div class="paradas">5 paradas</div></div>
+      <div class="ruta rev" style="--c:#D4452A"><div class="n">Ruta 6</div>
+        <h3>Express de un Día</h3>
+        <p>Para el visitante de frontera que viene por el día: historia, almuerzo, compras y artesanía.</p>
+        <div class="paradas">5 paradas</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap split">
+    <div class="splittx rev">
+      <div class="kicker">Sin internet</div>
+      <h2>Sigue funcionando donde se cae la señal</h2>
+      <p style="margin-top:15px;font-size:16.5px;color:rgba(255,255,255,.68);line-height:1.68">
+        La primera vez que abres TacnaGo con datos, el celular guarda la app entera: los 56 lugares,
+        las rutas, el mapa y los textos. Desde ahí funciona sola.</p>
+      <div class="steps">
+        <div class="step"><div class="stepn" style="background:#0E8F6B">✓</div><div>
+          <b>En el valle y las provincias</b><span>Miculla, Calientes y los pueblos altos, donde la señal se corta.</span></div></div>
+        <div class="step"><div class="stepn" style="background:#0E8F6B">✓</div><div>
+          <b>Cruzando la frontera</b><span>Justo donde el turista chileno o boliviano se queda sin plan de datos.</span></div></div>
+        <div class="step"><div class="stepn" style="background:#0E8F6B">✓</div><div>
+          <b>Sin gastar tus datos</b><span>Una vez guardada, no vuelve a descargar nada para funcionar.</span></div></div>
+      </div>
+    </div>
+    <div class="phone rev"><img src="img/mapa.jpg" alt="Mapa de TacnaGo" width="430" height="930"></div>
+  </div>
+</section>
+
+<section id="instalar" style="background:var(--paper2);border-top:1px solid var(--papeline)">
+  <div class="wrap">
+    <div class="shead rev" style="text-align:center;margin:0 auto 46px;max-width:44em">
+      <div class="kicker">Instalación</div>
+      <h2>No está en Play Store, y no hace falta</h2>
+      <p>TacnaGo se instala desde el navegador en menos de un minuto. Queda como un ícono más
+        en tu pantalla de inicio.</p>
+    </div>
+    <div class="cards">
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(194,24,43,.1);font-weight:900;color:var(--crimson)">1</div>
+        <h3>Abre el enlace</h3>
+        <p>Entra a <b>samcondori64-code.github.io/tacnago</b> desde Chrome en Android
+          o Safari en iPhone.</p>
+      </div>
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(194,24,43,.1);font-weight:900;color:var(--crimson)">2</div>
+        <h3>Toca el menú</h3>
+        <p>En Android, los tres puntos y luego <b>Instalar aplicación</b>.
+          En iPhone, el botón de compartir y <b>Añadir a pantalla de inicio</b>.</p>
+      </div>
+      <div class="card rev">
+        <div class="cardic" style="background:rgba(194,24,43,.1);font-weight:900;color:var(--crimson)">3</div>
+        <h3>Listo</h3>
+        <p>El ícono queda en tu pantalla y se abre a pantalla completa, igual que
+          cualquier otra aplicación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="wrap">
+    <div class="shead rev">
+      <div class="kicker">Quiénes lo hicieron</div>
+      <h2>Un proyecto de estudiantes de Tacna</h2>
+      <p>Desarrollado para el curso de Proyecto de Innovación del IESTP
+        «Francisco de Paula Gonzales Vigil», carrera de Análisis de Sistemas, IV semestre.</p>
+    </div>
+    <div class="team">
+      <div class="member rev"><div class="av" style="background:#C2182B">WE</div>
+        <b>Wylliam Escobar</b><span>Equipo TacnaGo</span></div>
+      <div class="member rev"><div class="av" style="background:#1D6FD0">LS</div>
+        <b>Luis Samillan</b><span>Equipo TacnaGo</span></div>
+      <div class="member rev"><div class="av" style="background:#8B3FD0">LM</div>
+        <b>Luana Mattos</b><span>Equipo TacnaGo</span></div>
+      <div class="member rev"><div class="av" style="background:#0E8F6B">EI</div>
+        <b>Emily Inquilla</b><span>Equipo TacnaGo</span></div>
+    </div>
+    <p style="margin-top:28px;font-size:14px;color:var(--tx3);font-weight:600">
+      Docente asesor: Freddy Santos Juarez Condori</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Tacna tiene mucho más de lo que se ve en un día</h2>
+    <p>Abre TacnaGo, arma tu recorrido y empieza por donde quieras.</p>
+    <a class="btn btn-dark" href="https://samcondori64-code.github.io/tacnago/" target="_blank" rel="noopener"
+       style="padding:16px 34px;font-size:16px">Abrir TacnaGo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>TacnaGo 2026</b> · Guía turística de Tacna, Perú</div>
+    <div>Proyecto académico · IESTP Francisco de Paula Gonzales Vigil ·
+      <a href="https://samcondori64-code.github.io/tacnago/" target="_blank" rel="noopener">Abrir la app</a></div>
+  </div>
+</footer>
+
+<script>
+  // Las secciones aparecen suavemente al entrar en pantalla.
+  var items = document.querySelectorAll('.rev');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(ent){
+      ent.forEach(function(e, i){
+        if(e.isIntersecting){
+          setTimeout(function(){ e.target.classList.add('on'); }, Math.min(i, 5) * 70);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('on'); });
+  }
+</script>
+</body>
+</html>
