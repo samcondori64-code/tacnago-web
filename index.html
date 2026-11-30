@@ -158,6 +158,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 footer b{color:#fff;font-weight:800}
 footer a{color:var(--amber-l);font-weight:700}
 
+/* ---------- planificador ---------- */
+.plan{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:34px 30px}
+.dias{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:24px}
+.dia{background:var(--ink3);border:1.5px solid var(--line);border-radius:15px;padding:20px 14px;
+  text-align:center;cursor:pointer;color:#fff;font-family:inherit;transition:border-color .16s,background .16s,transform .16s}
+.dia:hover{transform:translateY(-2px);border-color:rgba(230,160,40,.5)}
+.dia.on{background:rgba(194,24,43,.16);border-color:var(--crimson-l)}
+.dia b{display:block;font-size:26px;font-weight:900;letter-spacing:-.8px}
+.dia span{font-size:12.5px;color:rgba(255,255,255,.6);font-weight:700}
+.planout{margin-top:26px}
+.planday{border-left:3px solid var(--amber);padding:2px 0 2px 18px;margin-bottom:20px}
+.planday > b{display:block;font-size:12px;font-weight:900;letter-spacing:.9px;
+  text-transform:uppercase;color:var(--amber);margin-bottom:11px}
+.planr{display:flex;gap:13px;align-items:flex-start;margin-bottom:11px}
+.planr .dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;margin-top:6px;background:var(--rc)}
+.planr strong{display:block;font-size:15.5px;font-weight:800;color:#fff}
+.planr em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--rc)}
+.planr p{font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.55;margin-top:3px}
+.plannote{background:rgba(230,160,40,.08);border:1px solid rgba(230,160,40,.24);border-radius:13px;
+  padding:14px 17px;font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.6;margin-top:6px}
+
+/* ---------- hospedaje ---------- */
+.zonas{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.zona{background:var(--paper2);border:1px solid var(--papeline);border-radius:18px;padding:25px 24px}
+.zona .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.zona h3{font-size:17.5px;font-weight:800;letter-spacing:-.3px}
+.zona .rango{flex:0 0 auto;font-size:13.5px;font-weight:900;color:var(--crimson);white-space:nowrap}
+.zona p{margin-top:9px;font-size:14px;color:var(--tx2);line-height:1.6}
+.combis{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+.combi{font-size:11px;font-weight:800;background:rgba(29,111,208,.09);color:#1D6FD0;
+  border:1px solid rgba(29,111,208,.26);padding:3px 10px;border-radius:99px}
+.buscar{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
+.buscar a{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;
+  font-size:14px;font-weight:800;color:#fff;background:var(--b);transition:transform .15s,filter .15s}
+.buscar a:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.aviso{margin-top:24px;font-size:13.5px;color:var(--tx2);line-height:1.65;
+  background:var(--paper2);border:1px solid var(--papeline);border-left:3px solid var(--amber);
+  border-radius:12px;padding:16px 19px}
+
 /* ---------- aparición ---------- */
 .rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
 .rev.on{opacity:1;transform:none}
@@ -168,13 +207,16 @@ footer a{color:var(--amber-l);font-weight:700}
   .herogrid,.split{grid-template-columns:1fr;gap:46px}
   .split.flip .splittx{order:0}
   .cards,.rutas{grid-template-columns:repeat(2,1fr)}
+  .zonas{grid-template-columns:1fr}
   .team{grid-template-columns:repeat(2,1fr)}
   .navlinks{display:none}
   section{padding:68px 0}
   .hero{padding:58px 0 70px}
 }
 @media (max-width:620px){
-  .cards,.rutas{grid-template-columns:1fr}
+  .cards,.rutas,.zonas{grid-template-columns:1fr}
+  .plan{padding:26px 20px}
+  .buscar a{flex:1 1 100%;justify-content:center}
   .stats .wrap{grid-template-columns:repeat(2,1fr);gap:26px}
   .herocta .btn{flex:1 1 100%}
 }
@@ -189,6 +231,7 @@ footer a{color:var(--amber-l);font-weight:700}
       <a href="#que-hace">Qué hace</a>
       <a href="#recorrido">Mi Recorrido</a>
       <a href="#rutas">Rutas</a>
+      <a href="#dormir">Dónde dormir</a>
       <a href="#instalar">Instalar</a>
       <a href="#equipo">Equipo</a>
     </div>
@@ -222,6 +265,28 @@ footer a{color:var(--amber-l);font-weight:700}
     <div class="stat"><b>2</b><span>Idiomas</span></div>
   </div>
 </div>
+
+<section class="dark" id="planificador">
+  <div class="wrap">
+    <div class="shead rev" style="max-width:44em">
+      <div class="kicker">Planifica tu visita</div>
+      <h2>¿Cuántos días vienes a Tacna?</h2>
+      <p>Elige y te decimos qué rutas hacer cada día, con las que ya están armadas en la app.</p>
+    </div>
+    <div class="plan rev">
+      <div style="font-size:13px;font-weight:800;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.8px">
+        Tu estadía</div>
+      <div class="dias">
+        <button class="dia on" data-d="1" onclick="verPlan(1,this)"><b>1</b><span>día</span></button>
+        <button class="dia" data-d="2" onclick="verPlan(2,this)"><b>2</b><span>días</span></button>
+        <button class="dia" data-d="3" onclick="verPlan(3,this)"><b>3+</b><span>días</span></button>
+      </div>
+      <div class="planout" id="planout"></div>
+      <a class="btn btn-main" style="margin-top:22px" href="https://samcondori64-code.github.io/tacnago/"
+         target="_blank" rel="noopener">Abrir estas rutas en la app</a>
+    </div>
+  </div>
+</section>
 
 <section id="que-hace">
   <div class="wrap">
@@ -353,6 +418,50 @@ footer a{color:var(--amber-l);font-weight:700}
   </div>
 </section>
 
+<section id="dormir" style="background:var(--paper2);border-top:1px solid var(--papeline)">
+  <div class="wrap">
+    <div class="shead rev">
+      <div class="kicker">Dónde dormir</div>
+      <h2>Primero elige la zona, después el hotel</h2>
+      <p>En Tacna el precio y la comodidad dependen mucho del barrio. Estas son las cuatro zonas
+        donde se concentra el hospedaje, con su rango real de precios por noche y las combis que pasan.</p>
+    </div>
+    <div class="zonas">
+      <div class="zona rev">
+        <div class="top"><h3>Centro Histórico</h3><div class="rango">S/ 60 – 180</div></div>
+        <p>A pasos del Paseo Cívico, los museos y los restaurantes. La mejor opción si vienes sin movilidad propia.</p>
+        <div class="combis"><span class="combi">2B</span><span class="combi">202</span><span class="combi">10B</span><span class="combi">15</span></div>
+      </div>
+      <div class="zona rev">
+        <div class="top"><h3>Zona Comercial · Coronel Mendoza</h3><div class="rango">S/ 50 – 140</div></div>
+        <p>Cerca de los mercadillos y galerías. Preferida por el visitante que viene principalmente de compras.</p>
+        <div class="combis"><span class="combi">202</span><span class="combi">14</span><span class="combi">3B</span></div>
+      </div>
+      <div class="zona rev">
+        <div class="top"><h3>Av. Bolognesi y Leguía</h3><div class="rango">S/ 80 – 250</div></div>
+        <p>Hoteles de mayor categoría, con estacionamiento y cercanía al centro comercial moderno.</p>
+        <div class="combis"><span class="combi">2B</span><span class="combi">14</span><span class="combi">200</span></div>
+      </div>
+      <div class="zona rev">
+        <div class="top"><h3>Pocollay y Valle Viejo</h3><div class="rango">S/ 90 – 300</div></div>
+        <p>Casas de campo y hospedajes con jardín, a 15 minutos del centro. Ideal para estadías largas o en familia.</p>
+        <div class="combis"><span class="combi">200</span><span class="combi">10B</span><span class="combi">Bus Pachía</span></div>
+      </div>
+    </div>
+    <div class="buscar rev">
+      <a style="--b:#1D6FD0" href="https://www.booking.com/searchresults.es.html?ss=Tacna%2C+Per%C3%BA" target="_blank" rel="noopener">Buscar en Booking</a>
+      <a style="--b:#D4452A" href="https://www.airbnb.com/s/Tacna--Peru/homes" target="_blank" rel="noopener">Buscar en Airbnb</a>
+      <a style="--b:#0E8F6B" href="https://www.google.com/maps/search/hoteles+en+Tacna" target="_blank" rel="noopener">Ver en Google Maps</a>
+      <a style="--b:#C47F17" href="https://www.tripadvisor.com/Hotels-g294319-Tacna-Hotels.html" target="_blank" rel="noopener">Ver en TripAdvisor</a>
+    </div>
+    <div class="aviso rev">
+      <b>TacnaGo no vende ni reserva alojamiento.</b> Te dice en qué zona conviene quedarse según a qué vienes,
+      y te lleva a los sitios que sí tienen precios y disponibilidad al día. Los rangos de arriba son
+      referenciales y suben en feriados largos y en fiestas patrias.
+    </div>
+  </div>
+</section>
+
 <section class="dark">
   <div class="wrap split">
     <div class="splittx rev">
@@ -446,6 +555,59 @@ footer a{color:var(--amber-l);font-weight:700}
 </footer>
 
 <script>
+  /* ---------- Planificador: qué rutas hacer según los días ---------- */
+  var PLANES = {
+    1: {
+      dias: [{
+        t: 'Todo el día',
+        rutas: [{ n:'Ruta Express de un Día', c:'#D4452A', p:5,
+          d:'Historia, almuerzo, compras y artesanía en un solo recorrido.' }]
+      }],
+      nota: 'Es la ruta pensada justamente para quien cruza por el día desde Arica o desde Bolivia: toca lo esencial sin que te agarre la noche.'
+    },
+    2: {
+      dias: [
+        { t:'Día 1 · El centro a pie', rutas: [
+          { n:'Ruta Cultural e Histórica', c:'#C2182B', p:6, d:'Paseo Cívico, Catedral, casa del prócer Zela y los museos.' },
+          { n:'Ruta Gastronómica Tacneña', c:'#C47F17', p:5, d:'Picante a la tacneña, parrilla campestre y café de especialidad.' }]},
+        { t:'Día 2 · Compras', rutas: [
+          { n:'Ruta de Compras Fronterizas', c:'#1D6FD0', p:5, d:'Mercadillos, galerías y tecnología.' },
+          { n:'Ruta de Ferias y Cachinas', c:'#8B3FD0', p:4, d:'Segunda mano, textiles andinos y productos del campo.' }]}
+      ],
+      nota: 'Dos días alcanzan para la ciudad completa: el primero caminando el centro, el segundo dedicado a las compras, que es a lo que viene la mayoría.'
+    },
+    3: {
+      dias: [
+        { t:'Día 1 · Historia', rutas: [
+          { n:'Ruta Cultural e Histórica', c:'#C2182B', p:6, d:'El corazón heroico de la ciudad, sin apuro.' }]},
+        { t:'Día 2 · Sabor y compras', rutas: [
+          { n:'Ruta Gastronómica Tacneña', c:'#C47F17', p:5, d:'Desayuno tacneño, picante y café.' },
+          { n:'Ruta de Compras Fronterizas', c:'#1D6FD0', p:5, d:'Mercadillos y galerías.' }]},
+        { t:'Día 3 · Fuera de la ciudad', rutas: [
+          { n:'Ruta de Aventura y Valle Viejo', c:'#0E8F6B', p:5, d:'Petroglifos de Miculla, puentes colgantes y aguas termales de Calientes.' }]}
+      ],
+      nota: 'El tercer día sale de la ciudad. Abre la app con datos antes de partir: en Miculla y Calientes la señal se corta, y así te sigue funcionando el mapa.'
+    }
+  };
+
+  function verPlan(n, btn){
+    var p = PLANES[n];
+    if(!p) return;
+    var cont = document.getElementById('planout');
+    document.querySelectorAll('.dia').forEach(function(b){ b.classList.remove('on'); });
+    if(btn) btn.classList.add('on');
+    cont.innerHTML = p.dias.map(function(d){
+      return '<div class="planday"><b>' + d.t + '</b>' + d.rutas.map(function(r){
+        return '<div class="planr" style="--rc:' + r.c + '">'
+          + '<span class="dot"></span><div>'
+          + '<strong>' + r.n + '</strong>'
+          + '<em>' + r.p + ' paradas</em>'
+          + '<p>' + r.d + '</p></div></div>';
+      }).join('') + '</div>';
+    }).join('') + '<div class="plannote">' + p.nota + '</div>';
+  }
+  verPlan(1, document.querySelector('.dia[data-d="1"]'));
+
   // Las secciones aparecen suavemente al entrar en pantalla.
   var items = document.querySelectorAll('.rev');
   if('IntersectionObserver' in window){
